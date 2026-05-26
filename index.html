@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Music Notebook</title>
+
+  <link
+    rel="stylesheet"
+    href="style.css"
+  >
+
+</head>
+
+<body class="light">
+
+<!-- MENU -->
+
+<button
+  id="menuBtn"
+  class="menu-btn"
+>
+  ☰
+</button>
+
+<!-- SIDEBAR -->
+
+<div
+  id="sidebar"
+  class="sidebar"
+>
+
+  <h2 class="sidebar-title">
+    📁 Carpetas
+  </h2>
+
+  <!-- BOTONES -->
+
+  <div class="sidebar-buttons">
+
+    <button id="newFolderBtn">
+      📁 Nueva carpeta
+    </button>
+
+    <button id="newSongBtn">
+      🎵 Nueva canción
+    </button>
+
+    <button id="themeBtn">
+      🌙 Tema
+    </button>
+
+  </div>
+
+  <!-- FOLDERS -->
+
+  <div id="folders"></div>
+
+  <hr>
+
+  <!-- SONGS -->
+
+  <div id="songs"></div>
+
+</div>
+
+<!-- OVERLAY -->
+
+<div id="overlay"></div>
+
+<!-- EDITOR -->
+
+<main class="editor-panel">
+
+  <!-- TOP -->
+
+  <div class="top-bar">
+
+    <button id="semiDown">
+      -½
+    </button>
+
+    <button id="semiUp">
+      +½
+    </button>
+
+    <button id="toneDown">
+      -1
+    </button>
+
+    <button id="toneUp">
+      +1
+    </button>
+
+  </div>
+
+  <!-- TITULO -->
+
+  <input
+    type="text"
+    id="songTitle"
+    placeholder="Título de la canción"
+  >
+
+  <!-- EDITOR AREA -->
+
+  <div class="editor-container">
+
+    <textarea
+      id="editor"
+      placeholder="Escribe aquí..."
+    ></textarea>
+
+    <!-- FONT -->
+
+    <div class="font-buttons">
+
+      <button id="fontDecrease">
+        A-
+      </button>
+
+      <button id="fontIncrease">
+        A+
+      </button>
+
+    </div>
+
+  </div>
+
+</main>
+
+<script src="storage.js"></script>
+
+<script src="app.js"></script>
+
+</body>
+</html>

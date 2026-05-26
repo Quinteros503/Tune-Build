@@ -1,0 +1,488 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:Arial;
+  overflow:hidden;
+}
+
+/* MENU */
+
+.menu-btn{
+
+  position:fixed;
+
+  top:15px;
+
+  left:15px;
+
+  z-index:1001;
+
+  border:none;
+
+  padding:12px 15px;
+
+  border-radius:12px;
+
+  cursor:pointer;
+
+  font-size:22px;
+
+}
+
+/* SIDEBAR */
+
+.sidebar{
+
+  position:fixed;
+
+  top:0;
+
+  left:-320px;
+
+  width:300px;
+
+  height:100%;
+
+  z-index:1000;
+
+  transition:0.3s;
+
+  overflow-y:auto;
+
+  padding:20px;
+
+}
+
+.sidebar.active{
+
+  left:0;
+
+}
+
+/* TITULO SIDEBAR */
+
+.sidebar-title{
+
+  margin-left:55px;
+
+  margin-top:10px;
+
+}
+
+/* OVERLAY */
+
+#overlay{
+
+  position:fixed;
+
+  inset:0;
+
+  background:rgba(0,0,0,0.5);
+
+  display:none;
+
+  z-index:999;
+
+}
+
+#overlay.active{
+
+  display:block;
+
+}
+
+/* BOTONES SIDEBAR */
+
+.sidebar-buttons{
+
+  margin-top:40px;
+
+  display:flex;
+
+  flex-direction:column;
+
+  gap:12px;
+
+  margin-bottom:20px;
+
+}
+
+.sidebar-buttons button{
+
+  border:none;
+
+  padding:15px;
+
+  border-radius:14px;
+
+  cursor:pointer;
+
+  font-size:15px;
+
+  font-weight:bold;
+
+}
+
+/* EDITOR */
+
+.editor-panel{
+
+  width:100%;
+
+  height:100vh;
+
+  display:flex;
+
+  flex-direction:column;
+
+  padding:20px;
+
+}
+
+/* TOP */
+
+.top-bar{
+
+  display:flex;
+
+  align-items:center;
+
+  gap:10px;
+
+  margin-top:90px;
+
+  margin-bottom:20px;
+
+  flex-wrap:wrap;
+
+}
+
+/* TOP BUTTONS */
+
+.top-bar button{
+
+  border:none;
+
+  padding:12px 16px;
+
+  border-radius:12px;
+
+  cursor:pointer;
+
+  font-size:16px;
+
+}
+
+/* TITULO */
+
+#songTitle{
+
+  font-size:30px;
+
+  border:none;
+
+  outline:none;
+
+  margin-bottom:20px;
+
+  font-weight:bold;
+
+}
+
+/* EDITOR AREA */
+
+.editor-container{
+
+  flex:1;
+
+  display:flex;
+
+  gap:10px;
+
+}
+
+/* EDITOR */
+
+#editor{
+
+  flex:1;
+
+  resize:none;
+
+  border:none;
+
+  outline:none;
+
+  font-size:20px;
+
+  line-height:1.7;
+
+}
+
+/* FONT BUTTONS */
+
+.font-buttons{
+
+  display:flex;
+
+  flex-direction:column;
+
+  gap:10px;
+
+}
+
+.font-buttons button{
+
+  border:none;
+
+  padding:14px;
+
+  border-radius:12px;
+
+  cursor:pointer;
+
+  font-size:16px;
+
+}
+
+/* SONGS */
+
+#songs,
+#folders{
+
+  display:flex;
+
+  flex-direction:column;
+
+  gap:10px;
+
+  margin-top:15px;
+
+}
+
+.song-row,
+.folder-row{
+
+  display:flex;
+
+  gap:8px;
+
+  align-items:center;
+
+}
+
+.song-item,
+.folder-item{
+
+  flex:1;
+
+  padding:12px;
+
+  border-radius:10px;
+
+  cursor:pointer;
+
+  transition:0.2s;
+
+}
+
+/* ACTIVE */
+
+.active-item{
+
+  box-shadow:
+    0 0 0 3px #42a5f5;
+
+  transform:scale(1.02);
+
+}
+
+/* DELETE */
+
+.delete-btn{
+
+  border:none;
+
+  padding:10px;
+
+  border-radius:8px;
+
+  background:#d32f2f !important;
+
+  color:white;
+
+  cursor:pointer;
+
+}
+
+/* FAVORITE */
+
+.favorite-btn{
+
+  border:none;
+
+  padding:10px;
+
+  border-radius:8px;
+
+  background:#f5c542 !important;
+
+  color:black !important;
+
+  cursor:pointer;
+
+}
+
+/* LIGHT */
+
+.light{
+
+  background:white;
+
+}
+
+.light .sidebar{
+
+  background:white;
+
+  color:black;
+
+}
+
+.light #editor{
+
+  background:white;
+
+  color:#1565c0;
+
+}
+
+.light #songTitle{
+
+  background:white;
+
+  color:black;
+
+}
+
+.light .song-item{
+
+  background:#e3f2fd;
+
+  color:#1565c0;
+
+}
+
+.light .folder-item{
+
+  background:#2b2b2b;
+
+  color:white;
+
+}
+
+.light button{
+
+  background:#1565c0;
+
+  color:white;
+
+}
+
+/* DARK */
+
+.dark{
+
+  background:#111;
+
+}
+
+.dark .sidebar{
+
+  background:#181818;
+
+  color:white;
+
+}
+
+.dark #editor{
+
+  background:#111;
+
+  color:#f5d742;
+
+}
+
+.dark #songTitle{
+
+  background:#111;
+
+  color:white;
+
+}
+
+.dark .song-item{
+
+  background:#2a2a2a;
+
+  color:#f5d742;
+
+}
+
+.dark .folder-item{
+
+  background:#1c1c1c;
+
+  color:white;
+
+}
+
+.dark button{
+
+  background:#2d2d2d;
+
+  color:white;
+
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+  .top-bar{
+
+    flex-wrap:wrap;
+
+  }
+
+}
+
+/* RESTORE */
+
+.restore-btn{
+
+  border:none;
+
+  padding:10px;
+
+  border-radius:8px;
+
+  background:#43a047 !important;
+
+  color:white !important;
+
+  cursor:pointer;
+
+}
+
+/* EVITAR ZOOM EN BOTONES */
+
+button{
+
+  touch-action: manipulation;
+
+}
